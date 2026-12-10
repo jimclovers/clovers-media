@@ -9,9 +9,9 @@ links={11:[(60,1712,960,140,P+"purple-coneflower-flowering-plants-two-live-plant
 N=13
 slides=[]
 for i in range(1,N+1):
-    src=(base%i) if base else CDN%i
+    src=(base%i) if base else (CDN.replace("wings2","wings3")%i if i in (2,10,12) else CDN%i)
     a="".join('<a class="cgf-link" href="%s%s" style="left:%.3f%%;top:%.3f%%;width:%.3f%%;height:%.3f%%" aria-label="%s"></a>'%(url,U,x/10.8,y/19.2,w/10.8,h/19.2,lab) for (x,y,w,h,url,lab) in links.get(i,[]))
     slides.append('<div class="cgf-slide"><div class="cgf-page"><img src="%s" alt="A Garden Full of Wings, page %d" %s draggable="false">%s</div></div>'%(src,i,'' if i<=2 else 'loading="lazy"',a))
-end='''<div class="cgf-slide"><div class="cgf-page cgf-end"><p class="cgf-k">THAT'S THE SAMPLE</p><h2>Want the whole guide?</h2><p>All 68 pages: plants, garden plans, recipes and more. It's free.</p><a class="cgf-btn" href="/pages/get-a-free-guide?utm_source=guide&utm_medium=web&utm_campaign=pollinator_guide">Get the free guide</a><button class="cgf-again" type="button">Start over</button></div></div>'''
+end='''<div class="cgf-slide"><div class="cgf-page cgf-end"><p class="cgf-k">THAT'S THE SAMPLE</p><h2>Want the whole guide?</h2><p>All 69 pages: plants, garden plans, recipes and more. It's free.</p><a class="cgf-btn" href="/freebook?utm_source=guide&utm_medium=web&utm_campaign=pollinator_guide">Get the free guide</a><button class="cgf-again" type="button">Start over</button></div></div>'''
 html=open('tpl.html').read().replace('%%SLIDES%%',"".join(slides)+end).replace('%%TOTAL%%',str(N+1))
 print(html)
