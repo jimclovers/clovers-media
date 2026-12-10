@@ -10,10 +10,10 @@ for i,v in links.items():
 for v in L.values():
     for l in v: assert l[4].startswith('/'), l
 gen='''<script>
-(function(){var B="https://cdn.shopify.com/s/files/1/1196/4148/files/wings5-p",U="utm_source=guide&utm_medium=web&utm_campaign=pollinator_guide",N=%d,L=%s,h="";
+(function(){var B="https://cdn.shopify.com/s/files/1/1196/4148/files/wings",V={50:6,52:6,54:6},U="utm_source=guide&utm_medium=web&utm_campaign=pollinator_guide",N=%d,L=%s,h="";
 function e(s){return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
 for(var i=1;i<=N;i++){var p=(i<10?"0":"")+i,a="",l=L[i]||[];for(var j=0;j<l.length;j++){var q=l[j];a+='<a class="cgf-link" href="'+e(q[4]+(q[4].indexOf("?")<0?"?":"&")+U)+'" style="left:'+(q[0]/10.8)+'%%;top:'+(q[1]/19.2)+'%%;width:'+(q[2]/10.8)+'%%;height:'+(q[3]/19.2)+'%%" aria-label="'+e(q[5])+'"></a>';}
-h+='<div class="cgf-slide"><div class="cgf-page"><img src="'+B+p+'.jpg" alt="A Garden Full of Wings, page '+i+'"'+(i>2?' loading="lazy"':'')+' draggable="false">'+a+'</div></div>';}
+h+='<div class="cgf-slide"><div class="cgf-page"><img src="'+B+(V[i]||5)+'-p'+p+'.jpg" alt="A Garden Full of Wings, page '+i+'"'+(i>2?' loading="lazy"':'')+' draggable="false">'+a+'</div></div>';}
 document.querySelector("#cgflip .cgf-track").insertAdjacentHTML("afterbegin",h);})();
 </script>
 '''%(N,json.dumps(L,separators=(',',':')))
