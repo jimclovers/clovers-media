@@ -33,7 +33,14 @@ def footer(d,txt):
 
 def cover(s):
     img=Image.new('RGB',(W,H),BG); d=ImageDraw.Draw(img)
-    p,m=rounded(photo(s['photo']),(960,600),36,(0.5,0.35)); img.paste(p,(60,60),m)
+    if s.get('split'):
+        a,b=s['split']
+        for i,(nm,lab,col) in enumerate([(a,s['labels'][0],MAROON),(b,s['labels'][1],GREEN)]):
+            p,m=rounded(photo(nm),(470,600),30,(0.5,0.4)); x=60+i*490; img.paste(p,(x,60),m)
+            lf=F(34,'Bold'); lw=d.textlength(lab,font=lf)
+            d.rounded_rectangle((x+20,600,x+20+lw+40,650),25,fill=col); d.text((x+40+lw/2,625),lab,font=lf,fill='white',anchor='mm')
+    else:
+        p,m=rounded(photo(s['photo']),(960,600),36,(0.5,0.35)); img.paste(p,(60,60),m)
     # kicker pill on photo
     kf=F(30,'Bold'); k=s['kicker']; kw=d.textlength(k,font=kf)+30*len(k)*0
     spaced(d,(W/2,705),k,F(34,'SemiBold'),ORANGE,5)

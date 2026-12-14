@@ -1,5 +1,5 @@
 SLIDES=[
- dict(type='cover',photo='bbqcont',kicker='WINTER CARE: DO THIS NOW',
+ dict(type='cover',photo='bbqcont',split=('grayrose_p','bbqcont'),labels=('Too damp','Happy'),kicker='WINTER CARE: DO THIS NOW',
   head="Rosemary going gray indoors? It's usually too damp",
   sub="That dusty gray coat is often powdery mildew, which loves damp, still air. Soggy soil rots the roots. Six steps to keep yours green until spring."),
  dict(type='steps',photo='trailcont',center=(0.5,0.3),steps=[
