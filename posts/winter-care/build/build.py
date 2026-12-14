@@ -74,7 +74,7 @@ def diag(s,idx,total):
     img=Image.new('RGB',(W,H),BG); d=ImageDraw.Draw(img)
     spaced(d,(W/2,60),'QUICK CHECK',F(34,'SemiBold'),ORANGE,5)
     d.text((W/2,112),s['head'],font=F(66,'SemiBold'),fill=BROWN,anchor='ma')
-    cols=[('TOO WET',MAROON,s['wet']),('TOO DRY',GREEN,s['dry'])]
+    L=s.get('col_labels',('TOO WET','TOO DRY')); cols=[(L[0],MAROON,s['wet']),(L[1],GREEN,s['dry'])]
     for i,(lab,col,items) in enumerate(cols):
         x0=60+i*490; x1=x0+470; y0=230; y1=880
         d.rounded_rectangle((x0,y0,x1,y1),30,fill=CARD,outline=col,width=5)
