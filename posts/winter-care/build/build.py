@@ -5,7 +5,7 @@ BG=(253,240,221); ORANGE=(216,120,47); BROWN=(58,36,20); MAROON=(123,30,43); GOL
 FONT='/tmp/wc/fonts/fonts/Cabin.ttf'; IMG='/tmp/wc/img'
 def F(s,w='Regular'):
     f=ImageFont.truetype(FONT,s); f.set_variation_by_name(w); return f
-CROPS={'bbqcont':(0,0,1600,1300),'bbqhealthy':(0,0,1600,1300),'trailcont':(0,0,1600,1300),'trailhealthy':(0,0,1600,1300),'roots':(0,260,1600,1600)}
+CROPS={'psagehealthy':(0,0,1600,1300),'tsagehealthy':(0,0,1600,1300),'hidcont':(0,0,1600,1300),'gsagecont':(0,0,1600,1300),'gsagehealthy':(0,0,1600,1300),'thymehealthy':(0,0,1600,1300),'thymecont':(0,0,1600,1300),'silvercont':(0,330,1230,1300),'silvertwo':(0,0,1600,1300),'pmhealthy':(0,0,1600,1300),'mintcont':(0,0,1600,1300),'pepready':(0,0,1600,1300),'peproots':(0,0,1600,1300),'bbqcont':(0,0,1600,1300),'bbqhealthy':(0,0,1600,1300),'trailcont':(0,0,1600,1300),'trailhealthy':(0,0,1600,1300),'roots':(0,260,1600,1600)}
 def photo(n):
     im=Image.open(f'{IMG}/{n}.jpg').convert('RGB')
     if n in CROPS: im=im.crop(CROPS[n])
@@ -49,7 +49,7 @@ def cover(s):
     y+=14; bf=F(40)
     for ln in wrap(d,s['sub'],bf,900): d.text((W/2,y),ln,font=bf,fill=TXT,anchor='ma'); y+=52
     assert y<1240,y
-    sf=F(38,'Medium'); st='Swipe for 6 steps'; sw=d.textlength(st,font=sf); x0=W/2-(sw+70)/2
+    sf=F(38,'Medium'); st=s.get('swipe','Swipe for 6 steps'); sw=d.textlength(st,font=sf); x0=W/2-(sw+70)/2
     d.text((x0,1255),st,font=sf,fill=ORANGE); ax=x0+sw+18; ay=1280
     d.line((ax,ay,ax+44,ay),fill=ORANGE,width=5); d.polygon([(ax+52,ay),(ax+34,ay-13),(ax+34,ay+13)],fill=ORANGE)
     return img
@@ -86,7 +86,7 @@ def diag(s,idx,total):
             for ln in wrap(d,it,bf,370): d.text((x0+62,y),ln,font=bf,fill=TXT); y+=48
             y+=24
         assert y<y1,(lab,y)
-    p,m=rounded(photo('roots'),(340,340),24,(0.5,0.4)); img.paste(p,(60,915),m)
+    p,m=rounded(photo(s.get('diag_photo','roots')),(340,340),24,(0.5,0.4)); img.paste(p,(60,915),m)
     y=925; tf=F(46,'SemiBold'); bf=F(38)
     for ln in wrap(d,s['roots_t'],tf,600): d.text((430,y),ln,font=tf,fill=BROWN); y+=56
     y+=6
@@ -100,7 +100,7 @@ def cta(s):
     p,m=rounded(photo(s['photo']),(960,520),36,(0.5,0.5)); img.paste(p,(60,60),m)
     spaced(d,(W/2,630),'WANT MORE GARDEN HELP?',F(34,'SemiBold'),ORANGE,5)
     f=F(68,'SemiBold'); y=685
-    for ln in ['Get our free','gardening guides']: d.text((W/2,y),ln,font=f,fill=BROWN,anchor='ma'); y+=80
+    for ln in s.get('head2',['Get our free','gardening guides']): d.text((W/2,y),ln,font=f,fill=BROWN,anchor='ma'); y+=80
     y+=14; bf=F(38)
     for ln in wrap(d,s['body'],bf,900): d.text((W/2,y),ln,font=bf,fill=TXT,anchor='ma'); y+=50
     y+=30; pf=F(52,'SemiBold'); t='cloversgarden.com/freebook'; tw=d.textlength(t,font=pf)
