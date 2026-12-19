@@ -5,13 +5,21 @@ BG=(253,240,221); ORANGE=(216,120,47); BROWN=(58,36,20); MAROON=(123,30,43); GOL
 FONT='/tmp/wc/fonts/fonts/Cabin.ttf'; IMG='/tmp/wc/img'
 def F(s,w='Regular'):
     f=ImageFont.truetype(FONT,s); f.set_variation_by_name(w); return f
-CROPS={'psagehealthy':(0,0,1600,1300),'tsagehealthy':(0,0,1600,1300),'hidcont':(0,0,1600,1300),'gsagecont':(0,0,1600,1300),'gsagehealthy':(0,0,1600,1300),'thymehealthy':(0,0,1600,1300),'thymecont':(0,0,1600,1300),'silvercont':(0,330,1230,1300),'silvertwo':(0,0,1600,1300),'pmhealthy':(0,0,1600,1300),'mintcont':(0,0,1600,1300),'pepready':(0,0,1600,1300),'peproots':(0,0,1600,1300),'bbqcont':(0,0,1600,1300),'bbqhealthy':(0,0,1600,1300),'trailcont':(0,0,1600,1300),'trailhealthy':(0,0,1600,1300),'roots':(0,260,1600,1600)}
+CROPS={'psagehealthy':(0,0,1600,1300),'tsagehealthy':(0,0,1600,1300),'hidcont':(0,0,1600,1300),'gsagecont':(0,0,1600,1300),'gsagehealthy':(0,0,1600,1300),'thymehealthy':(0,0,1600,1300),'thymecont':(0,0,1600,1300),'silvercont':(0,330,1230,1300),'silvertwo':(0,0,1600,1300),'pmhealthy':(0,0,1600,1300),'mintcont':(0,0,1600,1300),'pepready':(0,0,1600,1300),'peproots':(0,0,1600,1270),'bbqcont':(0,0,1600,1300),'bbqhealthy':(0,0,1600,1300),'trailcont':(0,0,1600,1300),'trailhealthy':(0,0,1600,1300),'roots':(0,260,1600,1600)}
 def photo(n):
     im=Image.open(f'{IMG}/{n}.jpg').convert('RGB')
     if n in CROPS: im=im.crop(CROPS[n])
     return im
-def rounded(im,size,r,centering=(0.5,0.5)):
-    im=ImageOps.fit(im,size,Image.LANCZOS,centering=centering)
+def rounded(im,size,r,centering=(0.5,0.5),contain=False):
+    if contain=='blur':
+        from PIL import ImageFilter, ImageEnhance
+        bg=ImageOps.fit(im,size,Image.LANCZOS).filter(ImageFilter.GaussianBlur(28)); bg=ImageEnhance.Brightness(bg).enhance(0.9)
+        c=im.copy(); c.thumbnail(size,Image.LANCZOS); bg.paste(c,((size[0]-c.width)//2,(size[1]-c.height)//2)); im=bg
+    elif contain:
+        bg=Image.new('RGB',size,(255,255,255)); c=im.copy(); c.thumbnail(size,Image.LANCZOS)
+        bg.paste(c,((size[0]-c.width)//2,(size[1]-c.height)//2)); im=bg
+    else:
+        im=ImageOps.fit(im,size,Image.LANCZOS,centering=centering)
     m=Image.new('L',size,0); ImageDraw.Draw(m).rounded_rectangle((0,0,size[0]-1,size[1]-1),r,fill=255); return im,m
 def wrap(d,text,font,maxw):
     out=[]
@@ -40,7 +48,7 @@ def cover(s):
             lf=F(34,'Bold'); lw=d.textlength(lab,font=lf)
             d.rounded_rectangle((x+20,600,x+20+lw+40,650),25,fill=col); d.text((x+40+lw/2,625),lab,font=lf,fill='white',anchor='mm')
     else:
-        p,m=rounded(photo(s['photo']),(960,600),36,(0.5,0.35)); img.paste(p,(60,60),m)
+        p,m=rounded(photo(s['photo']),(960,600),36,(0.5,0.35),s.get('contain',False)); img.paste(p,(60,60),m)
     # kicker pill on photo
     kf=F(30,'Bold'); k=s['kicker']; kw=d.textlength(k,font=kf)+30*len(k)*0
     spaced(d,(W/2,705),k,F(34,'SemiBold'),ORANGE,5)
@@ -56,7 +64,7 @@ def cover(s):
 
 def steps(s,idx,total):
     img=Image.new('RGB',(W,H),BG); d=ImageDraw.Draw(img)
-    p,m=rounded(photo(s['photo']),(960,560),36,s.get('center',(0.5,0.5))); img.paste(p,(60,50),m)
+    p,m=rounded(photo(s['photo']),(960,560),36,s.get('center',(0.5,0.5)),s.get('contain',False)); img.paste(p,(60,50),m)
     y=665
     for n,title,body in s['steps']:
         r=40; cx=60+r; cy=y+r

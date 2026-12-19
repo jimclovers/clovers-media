@@ -9,7 +9,7 @@ SLIDES=[
  dict(type='steps',photo='hidcont',center=(0.5,0.75),steps=[
   (3,'Mulch lightly, and only after a hard freeze','Where winters get cold, a light layer helps once the ground freezes. Piling it on early holds in warmth and moisture.'),
   (4,'Block the winter wind','Drying winter wind is hard on lavender. A spot by a wall, a fence or evergreen shrubs gives it shelter.')]),
- dict(type='steps',photo='hidpots',center=(0.5,0.45),steps=[
+ dict(type='steps',photo='hidpots',contain=True,steps=[
   (5,'Potted lavender? Protect the roots','Roots in a pot get as cold as the air. Move it to an unheated garage or shed, or group pots in a sheltered spot.'),
   (6,'Water before the freeze, then go easy','Water a potted plant well before the soil freezes. After that, only when the soil is dry. Cold, soggy roots rot.')]),
  dict(type='diag',head='Too much water or too little?',diag_photo='graylav3',col_labels=('TOO MUCH','TOO LITTLE'),
