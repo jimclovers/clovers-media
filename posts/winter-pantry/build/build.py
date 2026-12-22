@@ -72,3 +72,7 @@ print('s3 y',yy+150); logo(img,W//2,1250,200); img.save('/tmp/wp/out/3.jpg',qual
 img,d,y=infographic(1000,1500,50,210,340,34,26)
 yy=y+22; t='Free garden guides: cloversgarden.com/freebook'; d.text((500,yy),t,font=F(32,'SemiBold'),fill=BROWN,anchor='ma')
 logo(img,500,1452,140); print('pin y',yy); img.save('/tmp/wp/out/pin.jpg',quality=92)
+# Facebook single image (FB crops multi-photo posts): infographic + guides link
+img,d,y=infographic(W,H,44,178,285,34,25)
+d.text((W/2,y+18),'Free garden guides: cloversgarden.com/freebook',font=F(34,'SemiBold'),fill=BROWN,anchor='ma')
+logo(img,W//2,y+72,140); print('fb y',y); img.save('/tmp/wp/out/fb-single.jpg',quality=92)
