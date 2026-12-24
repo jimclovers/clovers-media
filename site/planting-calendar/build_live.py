@@ -82,3 +82,6 @@ js=js.replace("$('eb').hidden=$('fn').hidden=member;","member=m;$('eb').hidden=$
 out=f'<style>{css}</style>\n<div id="cgcal">\n{body}\n</div>\n<script>{{{js}\n}}</script>\n'
 assert '@@' not in out and 'claude' not in out.lower() and 'inF' not in out
 open('planting-calendar-page-body.html','w').write(out);print(len(out))
+# Split for the live site: the CSS and script live in Shopify Files, the page body stays short.
+open('planting-calendar-v1.css','w').write(css);open('planting-calendar-v1.js','w').write(f'{{{js}\n}}\n')
+open('page-body-short.html','w').write(f'<link rel="stylesheet" href="@@CSS@@">\n<div id="cgcal">\n{body}\n</div>\n<script src="@@JS@@"></script>\n')
