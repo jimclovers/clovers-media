@@ -37,6 +37,7 @@ def scope(c):
 css=scope(css)+'''
 .page-masthead{display:none}#cgcal{border-radius:18px;padding:8px 0 4px;max-width:1000px;margin:0 auto;text-align:left}
 #cgcal h1,#cgcal h2,#cgcal h3{font-family:Cabin,sans-serif;font-weight:700;letter-spacing:0;text-transform:none}#cgcal p,#cgcal ul,#cgcal li{margin-top:0}#cgcal li{list-style:none}#cgcal li::before{content:none}
+#cgcal .grid{margin:0!important;width:auto;max-width:none;list-style:none}#cgcal .grid::after,#cgcal .grid::before{content:none}
 #cgcal .wait{text-align:center;padding:60px 20px}
 #cgcal .ft h3,#cgcal .ft p,#cgcal .ft a{color:#fff!important}#cgcal .ft small{color:#DCE8D6!important}#cgcal .rw a,#cgcal .msg a,#cgcal .ft a{text-decoration:underline;text-underline-offset:3px}
 @media print{#cgcal .rw a{text-decoration:none}html,body{margin:0!important;padding:0!important;background:#fff!important}.cgnp{display:none!important}.cgpa{display:block!important;margin:0!important;padding:0!important;border:0!important;width:auto!important;max-width:none!important;min-height:0!important;position:static!important;transform:none!important;overflow:visible!important}}'''
@@ -83,5 +84,5 @@ out=f'<style>{css}</style>\n<div id="cgcal">\n{body}\n</div>\n<script>{{{js}\n}}
 assert '@@' not in out and 'claude' not in out.lower() and 'inF' not in out
 open('planting-calendar-page-body.html','w').write(out);print(len(out))
 # Split for the live site: the CSS and script live in Shopify Files, the page body stays short.
-open('planting-calendar-v1.css','w').write(css);open('planting-calendar-v1.js','w').write(f'{{{js}\n}}\n')
+open('planting-calendar-v2.css','w').write(css);open('planting-calendar-v1.js','w').write(f'{{{js}\n}}\n')
 open('page-body-short.html','w').write(f'<link rel="stylesheet" href="@@CSS@@">\n<div id="cgcal">\n{body}\n</div>\n<script src="@@JS@@"></script>\n')
