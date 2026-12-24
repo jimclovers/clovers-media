@@ -1,0 +1,59 @@
+#cgcal #plan{background:#FBF7EE;max-width:816px;margin:0 auto 40px;border-radius:16px;padding:26px 44px 28px}
+#cgcal #plan h2{color:#1F4D3A;font-size:32px;line-height:1.1;margin:0 0 6px}
+#cgcal #plan .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 18px}
+#cgcal #plan .chips button{font-size:16px;font-weight:700;min-height:44px;padding:8px 16px;background:#fff;color:#1F4D3A;border:2px solid #1F4D3A}
+#cgcal #plan .chips button:hover{background:#E3EFD6}
+#cgcal #plan .chips button[aria-pressed=true]{background:#1F4D3A;color:#fff}
+#cgcal #plan .tb{border-radius:14px;overflow:hidden}
+#cgcal #plan .tr{display:grid;grid-template-columns:1.5fr .95fr .95fr .65fr .95fr 1.6fr;background:#fff;border-bottom:2px solid #E3EFD6}
+#cgcal #plan .tr.th{background:#1F4D3A;color:#fff;font-weight:700;font-size:15px;line-height:1.2}
+#cgcal #plan .th span{padding:10px 9px;align-self:end}
+#cgcal #plan .tr label{display:block;margin:0;font-weight:400;border-left:1px solid #E3EFD6}
+#cgcal #plan .tr label:first-child{border-left:0}
+#cgcal #plan .tr label b{display:none}
+#cgcal #plan .tr input{margin:0;border:0;border-radius:0;background:transparent;font-size:16px;padding:10px 9px;min-height:44px;height:auto;box-shadow:none;width:100%}
+#cgcal #plan .tr label:first-child input{font-weight:700;color:#1F4D3A}
+#cgcal #plan .tr input:focus{outline:3px solid #D9A441;outline-offset:-3px}
+#cgcal #plan .pb{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 10px}
+#cgcal #plan .pb button{font-size:17px;padding:11px 20px}
+#cgcal #plan .pb button+button{background:#fff;color:#1F4D3A;border:2px solid #1F4D3A}
+#cgcal #plan .fine{margin-top:6px}#cgcal #plan .pf{display:none}
+@media screen and (max-width:640px){
+#cgcal #plan{border-radius:0;padding:22px 16px 24px}#cgcal #plan h2{font-size:28px}
+#cgcal #plan .tr.th,#cgcal #plan .bl{display:none}
+#cgcal #plan .tr{grid-template-columns:1fr 1fr;border:0;border-radius:12px;margin-bottom:12px;padding:4px 0}
+#cgcal #plan .tr label{border:0;padding:4px 12px}#cgcal #plan .tr label b{display:block;font-size:13.5px;color:#4A564F}
+#cgcal #plan .tr label:first-child,#cgcal #plan .tr label:last-child{grid-column:1/-1}
+#cgcal #plan .tr label:first-child b{display:none}#cgcal #plan .tr label:first-child input{font-size:20px;border:0;padding-left:0}
+#cgcal #plan .tr input{border-bottom:1px solid #B9CDB0;padding:4px 0}
+#cgcal #plan .tb{overflow:visible;border-radius:0}
+}
+@media print{
+#cgcal #plan{width:816px;height:1055px;max-width:none;margin:0;border-radius:0;padding:34px 44px 0;display:flex;flex-direction:column;position:relative}
+#cgcal #plan .chips,#cgcal #plan .pb,#cgcal #plan .hint,#cgcal #plan .fine{display:none}
+#cgcal #plan .lg{display:block;width:150px;margin-bottom:12px}
+#cgcal #plan .tb{flex:none;border-radius:10px}#cgcal #plan .tr input{min-height:0;height:46px;padding:0 9px;font-size:15px}
+#cgcal #plan .tr input::placeholder{color:transparent}
+#cgcal #plan .pf{display:flex;margin:auto -44px 0;background:#1F4D3A;color:#fff;padding:14px 44px;justify-content:space-between;font-size:15px}
+}
+#cgcal #plan .lg{display:none}
+@media print{#cgcal #plan .lg{display:block}}
+#cgcal #grid{background:#FBF7EE;max-width:816px;margin:0 auto 40px;border-radius:16px;padding:26px 44px 28px}
+#cgcal #grid h2,#cgcal .nt h2{color:#1F4D3A;font-size:32px;line-height:1.1;margin:0 0 6px}
+#cgcal #grid button{margin:14px 0 16px;font-size:17px;padding:11px 20px}
+#cgcal .gp{height:auto;aspect-ratio:30/34;width:100%;display:block;background:#fff}
+#cgcal #grid .wr{display:none}#cgcal #grid .key{font-size:15.5px;margin-top:10px}
+#cgcal .nt{margin:16px 44px 22px}#cgcal .nt h2{font-size:22px}#cgcal .nt p{font-size:15.5px;margin:0 0 6px}
+#cgcal .nt .ls{height:112px;background-image:linear-gradient(transparent 27px,#B9CDB0 27px);background-size:100% 28px}
+@media screen and (max-width:640px){#cgcal #grid{border-radius:0;padding:22px 16px 24px}#cgcal #grid h2{font-size:28px}#cgcal .nt{margin-left:16px;margin-right:16px}}
+@media print{
+#cgcal #sheet,#cgcal #plan{break-after:page}#cgcal .last{break-after:auto!important}
+#cgcal .nt{flex:1;display:flex;flex-direction:column;margin-bottom:14px}#cgcal .nt .ls{flex:1;min-height:80px;height:auto}
+#cgcal #grid{width:816px;height:1055px;max-width:none;margin:0;border-radius:0;background:#fff;padding:36px 48px 0;overflow:hidden}
+#cgcal #grid button,#cgcal #grid .hint{display:none}
+#cgcal #grid h2{font-size:26px;margin:0}
+#cgcal #grid .wr{display:flex;gap:22px;font-size:15px;margin:10px 0 12px}#cgcal #grid .wr span{flex:1;border-bottom:1.5px solid #1F4D3A;padding-bottom:3px}
+#cgcal .gp{width:720px;height:816px;aspect-ratio:auto}
+#cgcal #grid .key{font-size:13.5px;margin-top:9px;line-height:1.35}
+}
+@media screen{#cgcal .nt .ls{display:none}}

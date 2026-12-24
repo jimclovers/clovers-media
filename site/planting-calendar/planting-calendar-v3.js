@@ -22,10 +22,10 @@ const body=p.k==='N'?`<div class="dt"><div><span>Average last frost</span><b>${f
 :p.k==='W'?`<div class="msg"><h2>Lucky you, frost is rare!</h2><p>Your garden runs on heat, not frost. Greens love your mild winter. Tomatoes and peppers have their own season where you live, and your county extension office has the best local dates.</p><p style="margin-top:10px">${ln([['Greens','greens'],['Tomatoes','tomatoes'],['Peppers','peppers'],['Herbs','herbs']])}</p></div>`
 :`<div class="msg"><h2>You garden in cool country!</h2><p>Frost can visit in almost any month near you, so watch the forecast more than the calendar. Greens will be your best friends. Grow tomatoes and peppers in containers you can bring in on cold nights.</p><p style="margin-top:10px">${ln([['Greens','greens'],['Tomatoes','tomatoes'],['Peppers','peppers'],['Herbs','herbs']])}</p></div>`;
 return `<header class="hd">${clovers(816,240,20,'#4F8A3C',.13)}<div><img class="lg" src="${LOGO}" alt="Clovers Garden"><h1>My 2027<br>Planting Calendar</h1><p>Made for gardens in ZIP code ${z}${p.k==='N'?'. Start planting outside on these dates.':'.'}</p></div><img class="ph" src="${PHOTO}" alt="Ripe tomatoes on the vine"></header>${body}
-<section class="sk"><div><h2>Sketch your garden</h2><p>Let each square be one foot.</p><p>Tomatoes like 2 to 3 feet each. Peppers like about 18 inches.</p><p><b>Cold night coming?</b> Drape an old sheet over your plants at dusk and lift it off in the morning.</p></div><div class="grid"></div></section>
+<section class="nt"><h2>Garden notes</h2><p><b>Cold night coming?</b> Drape an old sheet over your plants at dusk and lift it off in the morning.</p><div class="ls"></div></section>
 <footer class="ft">${clovers(816,140,20,'#7FB069',.26)}<div><h3>Ready to pick your plants?</h3><p>Point your phone's camera at the code, or visit cloversgarden.com.</p><p class="lk">${[['Tomatoes','tomatoes'],['Peppers','peppers'],['Herbs','herbs'],['Flowers','perennial-flowers-plants']].map(x=>ln([x])).join('')}</p><small>Helping folks garden since 1957. Frost dates: NOAA records, 1991 to 2020${p.k==='N'?', from '+(p.n>1?p.n+' weather stations':'the weather station')+' near you':''}.</small></div><div class="qr">${QR}</div></footer>`}
 const bad=z=>!/^\d{5}$/.test(z)?'Please type a 5-digit ZIP code.':plan(z)?'':"We couldn't find that ZIP code. Please check it and try again.";
-function show(z){$('sheet').innerHTML=sheet(plan(z),z);$('z2').value=z;$('ask').hidden=true;$('out').hidden=false;$('pn').textContent=$('e2').textContent='';const y=$('cgcal').getBoundingClientRect().top+scrollY-90;if(scrollY>y)scrollTo(0,y)}
+function show(z){$('sheet').innerHTML=sheet(plan(z),z);$('z2').value=z;$('ask').hidden=true;$('out').hidden=false;$('pn').textContent=$('e2').textContent='';draw();const y=$('cgcal').getBoundingClientRect().top+scrollY-90;if(scrollY>y)scrollTo(0,y)}
 function ask(m){member=m;$('eb').hidden=$('fn').hidden=m;$('em').required=!m;$('ask').hidden=false;$('out').hidden=true;const y=$('cgcal').getBoundingClientRect().top+scrollY-90;if(scrollY>y)scrollTo(0,y)}
 let member=false,ready=false;const store=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):sessionStorage.setItem(k,v)}catch(e){return null}};
 // Keeps the guides pop-up away while someone is making a calendar (same storage key as snippets/cg-signup-popup.liquid)
@@ -39,12 +39,38 @@ $('cz').onsubmit=e=>{e.preventDefault();const z=$('z2').value.trim(),t=bad(z);if
 const LINK='https://cloversgarden.com/pages/planting-calendar?utm_source=friend&utm_medium=share&utm_campaign=my_calendar',MSG='I made a planting calendar for my garden. Here is where you can make yours!';
 $('sh').onclick=async()=>{if(navigator.share){navigator.share({title:'Make your own 2027 planting calendar',text:MSG,url:LINK}).catch(()=>{});return}try{await navigator.clipboard.writeText(LINK);$('pn').textContent='Link copied! Paste it into an email or text to a friend.'}catch(e){$('pn').textContent='Send your friend this link: cloversgarden.com/pages/planting-calendar'}};
 // Print only the calendar sheet: everything outside it is hidden on paper
-const prep=()=>{let n=$('sheet');while(n&&n!==document.body){for(const c of n.parentNode.children)if(c!==n&&c.tagName!=='STYLE')c.classList.add('cgnp');n=n.parentNode;if(n!==document.body)n.classList.add('cgpa')}},undo=()=>document.querySelectorAll('.cgnp,.cgpa').forEach(e=>e.classList.remove('cgnp','cgpa'));
-addEventListener('beforeprint',()=>{if(!$('out').hidden)prep()});addEventListener('afterprint',undo);
+const prep=ids=>{undo();ids=ids||['sheet','plan','grid'];const o=$('out');[...o.children].forEach(c=>{if(!ids.includes(c.id))c.classList.add('cgnp')});$(ids[ids.length-1]).classList.add('last');let n=o;while(n&&n!==document.body){if(n!==o)for(const c of n.children)if(!c.classList.contains('cgpa')&&c.tagName!=='STYLE')c.classList.add('cgnp');n.classList.add('cgpa');n=n.parentNode}for(const c of document.body.children)if(!c.classList.contains('cgpa')&&c.tagName!=='STYLE')c.classList.add('cgnp')},undo=()=>document.querySelectorAll('.cgnp,.cgpa,#cgcal .last').forEach(e=>e.classList.remove('cgnp','cgpa','last'));
+addEventListener('beforeprint',()=>{if(!$('out').hidden&&!document.querySelector('.cgnp'))prep()});addEventListener('afterprint',undo);
 $('pr').onclick=()=>{prep();print()};
 // Emailed links end in #z=60559, or in #m when we have no ZIP. Everyone else gets the ZIP and email form.
 const start=()=>{const h=/^#z=(\d{5})/.exec(location.hash),posted=/customer_posted=true/.test(location.search),z=h?h[1]:posted?store('cgcal_zip'):'';if(posted)quiet(1);member=!!h||posted||/^#(m|z)/.test(location.hash);if(z&&plan(z))show(z);else ask(member)};
 if(/^#z=\d{5}/.test(location.hash)||/customer_posted=true/.test(location.search)){$('ask').hidden=true;$('wait').hidden=false}else ask(/^#(m|z)/.test(location.hash));
 addEventListener('hashchange',()=>{if(ready&&/^#(m|z)/.test(location.hash))start()});
+
+// Fill-in planting chart. Each plant: name, days from average last frost, weeks to first picking (0 = pick as it grows, -1 = flowers).
+// Weeks sit inside the ranges from NC State, University of Georgia, Purdue and Maryland extension planting charts.
+const PL=[['Lettuce',-14,6],['Kale',-14,7],['Swiss chard',-14,7],['Collards',-14,9],['Broccoli',-14,9],['Cabbage',-14,10],['Cauliflower',-14,9],['Brussels sprouts',-14,13],['Parsley',7,0],['Thyme',7,0],['Sage',7,0],['Oregano',7,0],['Mint',7,0],['Perennial flowers',7,-1],['Tomatoes',14,10],['Cucumbers',14,7],['Zucchini',14,7],['Basil',14,0],['Peppers',21,10],['Eggplant',21,10],['Rosemary',21,0]];
+const COL=['Plant','Plant outside','First picking, about','How many','I planted it on','Notes'],ROWS=16;
+let L=[];try{L=JSON.parse(localStorage.getItem('cgcal_chart')||'[]')}catch(e){}
+const keep=()=>{try{localStorage.setItem('cgcal_chart',JSON.stringify(L))}catch(e){}};
+const OFF=[-14,7,14,21];
+// c holds the typed text for each column; anything left alone follows the ZIP code
+function auto(r){const d=PL.find(x=>x[0]===r.k),z=$('z2').value,p=r.k&&plan(z);if(!d)return['','',''];if(!p||p.k!=='N')return[d[0],'',d[2]===0?'As it grows':d[2]<0?'Blooms':''];const o=p.rows[OFF.indexOf(d[1])].d;return[d[0],fs(day(o)),d[2]>0?fs(day(o+7*d[2])):d[2]?'Blooms':'As it grows']}
+const cell=(r,i)=>r.c&&r.c[i]!=null?r.c[i]:auto(r)[i]||'';
+function draw(){L.sort((a,b)=>(a.k?PL.findIndex(x=>x[0]===a.k):99)-(b.k?PL.findIndex(x=>x[0]===b.k):99));
+$('tb').innerHTML=`<div class="tr th">${COL.map(c=>`<span>${c}</span>`).join('')}</div>`+L.map((r,n)=>`<div class="tr">${COL.map((c,i)=>`<label><b>${c}</b><input data-n="${n}" data-i="${i}" aria-label="${c}${i?', '+esc(cell(r,0)||'your plant'):''}" value="${esc(String(cell(r,i)))}"${i?'':' placeholder="Type a plant"'} maxlength="60"></label>`).join('')}</div>`).join('')+Array(Math.max(0,ROWS-L.length)).fill(`<div class="tr bl">${COL.map(()=>'<label><input tabindex="-1" aria-hidden="true" readonly></label>').join('')}</div>`).join('');
+$('ch').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',L.some(r=>r.k===b.textContent)))}
+$('ch').innerHTML=PL.map(p=>`<button type="button">${p[0]}</button>`).join('');
+$('ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.textContent,n=L.findIndex(r=>r.k===k);if(n<0){if(L.length>=ROWS){$('pm').textContent='Your chart is full. Print it and start another!';return}L.push({k})}else L.splice(n,1);$('pm').textContent='';keep();draw()};
+$('tb').addEventListener('input',e=>{const t=e.target;if(t.dataset.n===undefined)return;const r=L[t.dataset.n];(r.c=r.c||{})[t.dataset.i]=t.value;keep()});
+// Tapping a blank line starts a new plant there
+const add=()=>{if(L.length>=ROWS){$('pm').textContent='Your chart is full. Print it and start another!';return}L.push({c:{0:''}});keep();draw();$('tb').querySelector(`[data-n="${L.length-1}"]`).focus()};
+$('ad').onclick=add;$('tb').addEventListener('click',e=>{if(e.target.closest('.bl'))add()});
+$('cl').onclick=()=>{const old=L;L=[];keep();draw();$('pm').innerHTML='Chart cleared. <a href="#" id="un">Undo</a>';$('un').onclick=e=>{e.preventDefault();L=old;keep();draw();$('pm').textContent=''}};
+$('dl').onclick=()=>{const q=s=>'"'+String(s).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"',a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[COL,...L.map(r=>COL.map((c,i)=>cell(r,i)))].map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}));a.download='My-2027-Planting-Chart.csv';document.body.append(a);a.click();a.remove()};
+$('pc').onclick=()=>{prep(['plan']);print()};$('pg').onclick=()=>{prep(['grid']);print()};
+// Sketch page: 30 by 34 squares. On paper each square is a quarter inch, with a heavier line every 5 feet.
+{const W=30,H=34,l=(b,w,c)=>{let d='';for(let x=0;x<=W;x++)if((x%5===0)===b)d+=`M${x*24} 0V${H*24}`;for(let y=0;y<=H;y++)if((y%5===0||y===H)===b)d+=`M0 ${y*24}H${W*24}`;return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`};$('gb').innerHTML=`<svg class="gp" viewBox="-1 -1 ${W*24+2} ${H*24+2}" role="img" aria-label="Garden sketch grid, ${W} by ${H} feet">${l(false,1,'#C3D6B8')}${l(true,1.8,'#7FA277')}</svg>`}
+draw();
 fetch('https://cdn.shopify.com/s/files/1/1196/4148/files/frost-dates-2027.json?v=1798122863').then(x=>x.json()).then(D=>{load(D);ready=true;$('wait').hidden=true;if(!$('ask').hidden){member=/^#(m|z)/.test(location.hash);return}start()}).catch(()=>{$('wait').hidden=true;ask(true);$('er').textContent='The frost dates did not load. Please refresh the page and try again.'});
 }

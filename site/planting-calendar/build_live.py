@@ -83,9 +83,24 @@ addEventListener('hashchange',()=>{if(ready&&/^#(m|z)/.test(location.hash))start
 fetch(''' + "'"+DATA+"'" + r''').then(x=>x.json()).then(D=>{load(D);ready=true;$('wait').hidden=true;if(!$('ask').hidden){member=/^#(m|z)/.test(location.hash);return}start()}).catch(()=>{$('wait').hidden=true;ask(true);$('er').textContent='The frost dates did not load. Please refresh the page and try again.'});'''
 js=js.replace('scrollTo(0,0)}',"const y=$('cgcal').getBoundingClientRect().top+scrollY-90;if(scrollY>y)scrollTo(0,y)}")
 js=js.replace("$('eb').hidden=$('fn').hidden=member;","member=m;$('eb').hidden=$('fn').hidden=m;$('em').required=!m;").replace('function ask(member)','function ask(m)')
+# Fill-in planting chart (chart.css, chart.js)
+css+='\n'+open('chart.css').read()
+body=body.replace('<article id="sheet"></article></div>','<article id="sheet"></article><section id="plan"><img class="lg" src="'+LOGO+'" alt="Clovers Garden"><h2>My 2027 planting chart</h2><p class="hint">Tap the plants you want to grow, and we\'ll fill in the dates. Change anything you like, and add your own notes.</p><div class="chips" id="ch"></div><div class="tb" id="tb"></div><div class="pb"><button id="pc" type="button">Print my chart</button><button id="ad" type="button">Add another plant</button><button id="dl" type="button">Download a spreadsheet</button><button id="cl" type="button">Start over</button></div><p id="pm" role="status"></p><p class="fine">Your chart is saved on this phone or computer. Picking dates are a guide and vary with the variety and the weather.</p><div class="pf"><span>Helping folks garden since 1957</span><span>cloversgarden.com</span></div></section><section id="grid"><h2>Sketch your garden</h2><p class="hint">Print this full page and grab a pencil. Each square is one foot, and the darker lines mark every 5 feet.</p><button id="pg" type="button">Print the sketch page</button><div class="wr"><span>Garden:</span><span>Year:</span><span>Which way is north?</span></div><div id="gb"></div><p class="key"><b>Each square is one foot.</b> Leave 2 to 3 feet for each tomato and about 18 inches for each pepper. Put tall plants on the north side so they don\'t shade the short ones.</p></section></div>').replace('>Print my calendar<','>Print all 3 pages<')
+assert 'id="plan"' in body
+def r2(a,b):
+    global js
+    assert js.count(a)==1,(js.count(a),a);js=js.replace(a,b)
+i=js.index("const prep=");j=js.index("undo=()=>")
+js=js[:i]+"""const prep=ids=>{undo();ids=ids||['sheet','plan','grid'];const o=$('out');[...o.children].forEach(c=>{if(!ids.includes(c.id))c.classList.add('cgnp')});$(ids[ids.length-1]).classList.add('last');let n=o;while(n&&n!==document.body){if(n!==o)for(const c of n.children)if(!c.classList.contains('cgpa')&&c.tagName!=='STYLE')c.classList.add('cgnp');n.classList.add('cgpa');n=n.parentNode}for(const c of document.body.children)if(!c.classList.contains('cgpa')&&c.tagName!=='STYLE')c.classList.add('cgnp')},"""+js[j:]
+js=js.replace("document.querySelectorAll('.cgnp,.cgpa').forEach(e=>e.classList.remove('cgnp','cgpa'))","document.querySelectorAll('.cgnp,.cgpa,#cgcal .last').forEach(e=>e.classList.remove('cgnp','cgpa','last'))")
+i=js.index('<section class="sk">');j=js.index('</section>',i)
+js=js[:i]+'<section class="nt"><h2>Garden notes</h2><p><b>Cold night coming?</b> Drape an old sheet over your plants at dusk and lift it off in the morning.</p><div class="ls"></div>'+js[j:]
+r2("addEventListener('beforeprint',()=>{if(!$('out').hidden)prep()})","addEventListener('beforeprint',()=>{if(!$('out').hidden&&!document.querySelector('.cgnp'))prep()})")
+r2("$('pn').textContent=$('e2').textContent='';","$('pn').textContent=$('e2').textContent='';draw();")
+r2("fetch('",open('chart.js').read()+"fetch('")
 out=f'<style>{css}</style>\n<div id="cgcal">\n{body}\n</div>\n<script>{{{js}\n}}</script>\n'
 assert '@@' not in out and 'claude' not in out.lower() and 'inF' not in out
 open('planting-calendar-page-body.html','w').write(out);print(len(out))
 # Split for the live site: the CSS and script live in Shopify Files, the page body stays short.
-open('planting-calendar-v2.css','w').write(css);open('planting-calendar-v2.js','w').write(f'{{{js}\n}}\n')
+open('planting-calendar-v3.css','w').write(css);open('planting-calendar-v3.js','w').write(f'{{{js}\n}}\n')
 open('page-body-short.html','w').write(f'<link rel="stylesheet" href="@@CSS@@">\n<div id="cgcal">\n{body}\n</div>\n<script src="@@JS@@"></script>\n')
